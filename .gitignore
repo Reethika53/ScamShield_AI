@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+venv/
+
+# Private API keys and database credentials
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Testing files
+.pytest_cache/
+.coverage
+
+# VS Code settings
+.vscode/
+
+# Application files
+instance/
+*.log
+
+# Windows files
+Thumbs.db

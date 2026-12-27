@@ -1,0 +1,301 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | ScamShield AI{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/analytics.css') }}">
+
+<section class="container analytics-section">
+
+    <div class="analytics-header">
+
+        <div>
+
+            <h1>Fraud <span>Analytics</span></h1>
+
+            <p>
+                Understand your fraud assessments
+                and digital risk patterns.
+            </p>
+
+        </div>
+
+        <form action="/analytics"
+              method="GET"
+              class="analytics-filter">
+
+            <label for="period">Time Period</label>
+
+            <select name="period" id="period">
+
+                <option value="all"
+                    {% if period == 'all' %}selected{% endif %}>
+                    All Time
+                </option>
+
+                <option value="7"
+                    {% if period == '7' %}selected{% endif %}>
+                    Last 7 Days
+                </option>
+
+                <option value="30"
+                    {% if period == '30' %}selected{% endif %}>
+                    Last 30 Days
+                </option>
+
+            </select>
+
+            <button type="submit" class="btn-primary">
+                Apply
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="analytics-stats">
+
+        <div class="card analytics-stat blue-stat">
+
+            <p>Total Scans</p>
+
+            <h2>{{ total_scans }}</h2>
+
+            <small>Completed assessments</small>
+
+        </div>
+
+        <div class="card analytics-stat teal-stat">
+
+            <p>Average Risk Score</p>
+
+            <h2>
+                {{ average_risk if average_risk is not none else '—' }}
+            </h2>
+
+            <small>Advisory score out of 100</small>
+
+        </div>
+
+        <div class="card analytics-stat red-stat">
+
+            <p>High & Critical Risk</p>
+
+            <h2>{{ high_risk + critical_risk }}</h2>
+
+            <small>Elevated risk assessments</small>
+
+        </div>
+
+        <div class="card analytics-stat green-stat">
+
+            <p>Low Risk</p>
+
+            <h2>{{ low_risk }}</h2>
+
+            <small>Fewer detected indicators</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- Risk Distribution -->
+
+    <div class="analytics-grid">
+
+        <div class="card analytics-panel">
+
+            <h2>Risk Distribution</h2>
+
+            <p class="analytics-description">
+                Breakdown of all selected assessments.
+            </p>
+
+            {% for level, count, color in [
+                ('Critical', critical_risk, 'critical'),
+                ('High', high_risk, 'high'),
+                ('Medium', medium_risk, 'medium'),
+                ('Low', low_risk, 'low')
+            ] %}
+
+                {% set percentage =
+                    count / total_scans * 100
+                    if total_scans else 0 %}
+
+                <div class="analytics-bar-item">
+
+                    <div class="analytics-bar-label">
+
+                        <span>{{ level }} Risk</span>
+
+                        <strong>
+                            {{ count }}
+                            ({{ percentage | round(1) }}%)
+                        </strong>
+
+                    </div>
+
+                    <div class="analytics-bar-track">
+
+                        <div class="analytics-bar-fill
+                                    bar-{{ color }}"
+                             style="width: {{ percentage }}%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Content Type Distribution -->
+
+        <div class="card analytics-panel">
+
+            <h2>Content Type Distribution</h2>
+
+            <p class="analytics-description">
+                Types of content you have analyzed.
+            </p>
+
+            {% for content_type, count in content_types %}
+
+                {% set percentage =
+                    count / total_scans * 100
+                    if total_scans else 0 %}
+
+                <div class="analytics-bar-item">
+
+                    <div class="analytics-bar-label">
+
+                        <span>
+                            {{ content_type | capitalize }}
+                        </span>
+
+                        <strong>{{ count }}</strong>
+
+                    </div>
+
+                    <div class="analytics-bar-track">
+
+                        <div class="analytics-bar-fill bar-blue"
+                             style="width: {{ percentage }}%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    No scan data available.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Fraud Categories -->
+
+    <div class="card analytics-panel category-panel">
+
+        <h2>Fraud Category Analysis</h2>
+
+        <p class="analytics-description">
+            Detected fraud categories across your scan history.
+        </p>
+
+        {% for category, count in fraud_categories %}
+
+            {% set percentage =
+                count / total_scans * 100
+                if total_scans else 0 %}
+
+            <div class="analytics-bar-item">
+
+                <div class="analytics-bar-label">
+
+                    <span>{{ category }}</span>
+
+                    <strong>
+                        {{ count }} scans
+                    </strong>
+
+                </div>
+
+                <div class="analytics-bar-track">
+
+                    <div class="analytics-bar-fill bar-teal"
+                         style="width: {{ percentage }}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <h3>No analytics available yet</h3>
+
+                <p>
+                    Complete a fraud scan to generate statistics.
+                </p>
+
+                <a href="/scanner" class="btn-primary">
+                    Start a Scan
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="scanner-privacy">
+
+        <strong>Understanding Your Analytics</strong>
+
+        <p>
+            These statistics represent your own fraud assessments.
+            Risk scores are advisory estimates, not verified fraud
+            probabilities or measures of detection accuracy.
+        </p>
+
+    </div>
+
+    <div class="analytics-actions">
+
+        <a href="/scanner" class="btn-primary">
+            + New Scan
+        </a>
+
+        <a href="/history" class="btn-outline">
+            View Scan History
+        </a>
+
+        <a href="/dashboard" class="btn-outline">
+            Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

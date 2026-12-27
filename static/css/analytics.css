@@ -1,0 +1,270 @@
+/* ======================================
+   FRAUD ANALYTICS DASHBOARD
+====================================== */
+
+.analytics-section {
+    padding: 45px 0 65px;
+    max-width: 1350px;
+}
+
+.analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.analytics-header h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -1px;
+}
+
+.analytics-header h1 span {
+    color: var(--primary);
+}
+
+.analytics-header p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+
+/* Filtering */
+
+.analytics-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.analytics-filter label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.analytics-filter select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 11px 15px;
+}
+
+
+/* Statistics */
+
+.analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.analytics-stat {
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid var(--accent);
+    padding: 25px;
+    transition: transform 0.25s ease;
+}
+
+.analytics-stat:hover {
+    transform: translateY(-5px);
+}
+
+.analytics-stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.analytics-stat h2 {
+    font-size: 38px;
+    color: var(--accent);
+    margin: 12px 0;
+}
+
+.analytics-stat small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.blue-stat {
+    --accent: #60a5fa;
+}
+
+.teal-stat {
+    --accent: #2dd4bf;
+}
+
+.red-stat {
+    --accent: #f87171;
+}
+
+.green-stat {
+    --accent: #34d399;
+}
+
+
+/* Analytics Panels */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.analytics-panel {
+    padding: 28px;
+}
+
+.analytics-panel h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.analytics-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+
+/* Chart Bars */
+
+.analytics-bar-item {
+    margin: 25px 0;
+}
+
+.analytics-bar-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.analytics-bar-label strong {
+    color: var(--muted);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.analytics-bar-track {
+    height: 12px;
+    width: 100%;
+    background: var(--background);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.analytics-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    transform-origin: left;
+    animation: growBar 0.8s ease both;
+}
+
+.bar-critical {
+    background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+.bar-high {
+    background: linear-gradient(90deg, #ea580c, #fb923c);
+}
+
+.bar-medium {
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.bar-low {
+    background: linear-gradient(90deg, #059669, #34d399);
+}
+
+.bar-blue {
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+
+.bar-teal {
+    background: linear-gradient(90deg, #0d9488, #5eead4);
+}
+
+@keyframes growBar {
+
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+
+}
+
+.category-panel {
+    margin-bottom: 25px;
+}
+
+.analytics-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 1000px) {
+
+    .analytics-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .analytics-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .analytics-stat {
+        padding: 15px;
+    }
+
+    .analytics-stat h2 {
+        font-size: 28px;
+    }
+
+    .analytics-panel {
+        padding: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .analytics-bar-fill {
+        animation: none;
+    }
+
+    .analytics-stat {
+        transition: none;
+    }
+
+}

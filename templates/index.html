@@ -1,0 +1,209 @@
+
+{% extends "base.html" %}
+
+{% block title %}ScamShield AI - Intelligent Fraud Protection{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-glow"></div>
+
+    <div class="hero-content">
+        <span class="hero-badge">
+            AI-POWERED DIGITAL FRAUD PROTECTION
+        </span>
+
+        <h1>
+            Think Before You Click.
+            <span>Stay Ahead of Scams.</span>
+        </h1>
+
+        <p>
+            Protect yourself from phishing, financial fraud,
+            suspicious links and online scams with intelligent
+            multi-layer fraud detection.
+        </p>
+
+        <div class="hero-actions">
+            {% if current_user.is_authenticated %}
+                <a href="/scanner" class="btn-primary">
+                    Start Fraud Scan
+                </a>
+            {% else %}
+                <a href="/register" class="btn-primary">
+                    Get Started
+                </a>
+            {% endif %}
+
+            <a href="#how-it-works" class="btn-outline">
+                How It Works
+            </a>
+        </div>
+
+        <div class="hero-tags">
+            <span>✓ Intelligent Analysis</span>
+            <span>✓ Privacy Focused</span>
+            <span>✓ Explainable Results</span>
+        </div>
+    </div>
+</section>
+
+<section class="container stats-section">
+
+    <div class="stat-card">
+        <h2>4</h2>
+        <p>Detection Engines</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>0–100</h2>
+        <p>Risk Scoring</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>6+</h2>
+        <p>Fraud Categories</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>24/7</h2>
+        <p>On-Demand Analysis</p>
+    </div>
+
+</section>
+
+<section class="container features-section">
+
+    <div class="section-heading">
+        <span>INTELLIGENT PROTECTION</span>
+        <h2>Built to Detect Digital Threats</h2>
+        <p>
+            Multiple detection technologies working together
+            to identify suspicious activity.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <article class="card feature-card">
+            <div class="feature-icon">◎</div>
+            <h3>AI Fraud Analysis</h3>
+            <p>
+                Context-aware analysis using large language
+                models to identify suspicious intentions.
+            </p>
+        </article>
+
+        <article class="card feature-card">
+            <div class="feature-icon">↗</div>
+            <h3>Suspicious URL Scanner</h3>
+            <p>
+                Examine suspicious links, misleading domains
+                and potential phishing indicators.
+            </p>
+        </article>
+
+        <article class="card feature-card">
+            <div class="feature-icon">◈</div>
+            <h3>Machine Learning</h3>
+            <p>
+                Text classification using TF-IDF and
+                Logistic Regression.
+            </p>
+        </article>
+
+        <article class="card feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Rule-Based Detection</h3>
+            <p>
+                Identify common scam patterns, suspicious
+                phrases and fraudulent requests.
+            </p>
+        </article>
+
+        <article class="card feature-card">
+            <div class="feature-icon">▥</div>
+            <h3>Risk Assessment</h3>
+            <p>
+                Understand potential threats through
+                risk scores and explainable warning signs.
+            </p>
+        </article>
+
+        <article class="card feature-card">
+            <div class="feature-icon">⛨</div>
+            <h3>Fraud Prevention</h3>
+            <p>
+                Receive practical recommendations to
+                protect your personal and financial information.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="container workflow-section" id="how-it-works">
+
+    <div class="section-heading">
+        <span>SIMPLE AND INTELLIGENT</span>
+        <h2>How ScamShield AI Works</h2>
+    </div>
+
+    <div class="workflow-grid">
+
+        <div class="card workflow-card">
+            <div class="step-number">01</div>
+            <h3>Submit</h3>
+            <p>Enter a suspicious message, email or URL.</p>
+        </div>
+
+        <div class="card workflow-card">
+            <div class="step-number">02</div>
+            <h3>Analyze</h3>
+            <p>Detection engines examine potential threats.</p>
+        </div>
+
+        <div class="card workflow-card">
+            <div class="step-number">03</div>
+            <h3>Understand</h3>
+            <p>Review the risk score and warning signs.</p>
+        </div>
+
+        <div class="card workflow-card">
+            <div class="step-number">04</div>
+            <h3>Protect</h3>
+            <p>Follow recommended preventive actions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container">
+    <div class="cta-section">
+        <h2>Your Digital Safety Starts Here.</h2>
+
+        <p>
+            Stay informed, recognize suspicious activity
+            and make safer decisions online.
+        </p>
+
+        {% if current_user.is_authenticated %}
+            <a href="/scanner" class="btn-primary">
+                Analyze a Message
+            </a>
+        {% else %}
+            <a href="/register" class="btn-primary">
+                Create Your Account
+            </a>
+        {% endif %}
+
+        <small>
+            ScamShield AI provides advisory risk assessments,
+            not guaranteed fraud verification.
+            Online AI scanning is currently in development.
+        </small>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,278 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | ScamShield AI{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="cyber-grid"></div>
+    <div class="ambient-glow glow-one"></div>
+    <div class="ambient-glow glow-two"></div>
+
+    <div class="auth-layout">
+
+        <!-- 3D Visual Section -->
+
+        <div class="auth-visual">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                INTELLIGENT FRAUD DEFENSE
+            </div>
+
+            <div class="security-scene" aria-hidden="true">
+
+                <div class="scene-halo"></div>
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+
+                <div class="particle particle-one"></div>
+                <div class="particle particle-two"></div>
+                <div class="particle particle-three"></div>
+                <div class="particle particle-four"></div>
+                <div class="particle particle-five"></div>
+
+                <div class="floating-shield">
+
+                    <svg viewBox="0 0 200 240"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <defs>
+
+                            <linearGradient id="shieldGradient"
+                                x1="0%" y1="0%"
+                                x2="100%" y2="100%">
+
+                                <stop offset="0%"
+                                      stop-color="#5eead4"/>
+
+                                <stop offset="50%"
+                                      stop-color="#0e7490"/>
+
+                                <stop offset="100%"
+                                      stop-color="#1e3a8a"/>
+
+                            </linearGradient>
+
+                            <linearGradient id="innerGradient"
+                                x1="0%" y1="0%"
+                                x2="100%" y2="100%">
+
+                                <stop offset="0%"
+                                      stop-color="#123d50"/>
+
+                                <stop offset="100%"
+                                      stop-color="#071322"/>
+
+                            </linearGradient>
+
+                        </defs>
+
+                        <path
+                            d="M108 12 L190 46 V126
+                               Q185 192 108 234
+                               Q31 192 26 126 V46 Z"
+                            fill="#073344"
+                            stroke="#164e63"
+                            stroke-width="4"/>
+
+                        <path
+                            d="M100 6 L182 40 V120
+                               Q177 186 100 228
+                               Q23 186 18 120 V40 Z"
+                            fill="url(#shieldGradient)"
+                            stroke="#5eead4"
+                            stroke-width="2"/>
+
+                        <path
+                            d="M100 23 L165 50 V120
+                               Q160 173 100 207
+                               Q40 173 35 120 V50 Z"
+                            fill="url(#innerGradient)"
+                            stroke="#2dd4bf"
+                            stroke-width="2"/>
+
+                        <path d="M100 25 V205"
+                              stroke="#2dd4bf"
+                              stroke-opacity="0.15"/>
+
+                        <path
+                            d="M78 104 V85
+                               A22 22 0 0 1 122 85
+                               V104"
+                            fill="none"
+                            stroke="#5eead4"
+                            stroke-width="10"
+                            stroke-linecap="round"/>
+
+                        <rect x="65" y="102"
+                              width="70" height="58"
+                              rx="12"
+                              fill="#2dd4bf"/>
+
+                        <circle cx="100" cy="124"
+                                r="8" fill="#082f49"/>
+
+                        <rect x="96" y="124"
+                              width="8" height="20"
+                              rx="4" fill="#082f49"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="scan-line"></div>
+                <div class="shield-platform"></div>
+
+                <div class="floating-label label-left">
+                    <span>◈</span>
+                    ML ENGINE
+                </div>
+
+                <div class="floating-label label-right">
+                    <span>◎</span>
+                    RISK ANALYSIS
+                </div>
+
+            </div>
+
+            <div class="visual-copy">
+
+                <h1>
+                    Your Digital World.
+                    <span>Protected.</span>
+                </h1>
+
+                <p>
+                    Intelligent fraud detection designed
+                    to help you recognize threats before
+                    taking action.
+                </p>
+
+            </div>
+
+            <div class="technology-tags">
+                <span>Machine Learning</span>
+                <span>URL Analysis</span>
+                <span>Hybrid Detection</span>
+            </div>
+
+        </div>
+
+
+        <!-- Login Form Section -->
+
+        <div class="auth-card">
+
+            <div class="card-top-line"></div>
+
+            <div class="auth-card-icon">⛨</div>
+
+            <span class="auth-eyebrow">
+                SECURE ACCESS
+            </span>
+
+            <h2>Welcome back.</h2>
+
+            <p class="auth-subtitle">
+                Sign in to your digital defense workspace.
+            </p>
+
+            <div id="auth-message"
+                 class="auth-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <form id="login-form">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon"
+                              aria-hidden="true">✉</span>
+
+                        <input type="email"
+                               id="email"
+                               placeholder="you@example.com"
+                               autocomplete="email"
+                               maxlength="150"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper input-wrapper">
+
+                        <span class="input-icon"
+                              aria-hidden="true">◇</span>
+
+                        <input type="password"
+                               id="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-target="password">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn-primary auth-submit">
+                    Sign In →
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span></span>
+                <small>NEW TO SCAMSHIELD?</small>
+                <span></span>
+            </div>
+
+            <a href="/register" class="auth-secondary">
+                Create an Account
+            </a>
+
+            <div class="auth-security-note">
+                <span>⛨</span>
+                Your password is stored as a secure hash.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/auth.js') }}">
+</script>
+
+{% endblock %}

@@ -1,0 +1,354 @@
+
+{% extends "base.html" %}
+
+{% block title %}Fraud Scanner | ScamShield AI{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/scanner.css') }}">
+
+<section class="container scanner-section">
+
+    <div class="scanner-heading">
+
+        <h1>Intelligent Fraud <span>Scanner</span></h1>
+
+        <p>
+            Analyze suspicious messages, emails, SMS
+            and URLs using hybrid fraud detection.
+        </p>
+
+    </div>
+
+    <div class="scanner-layout">
+
+        <!-- Analysis Form -->
+
+        <div class="card scanner-card">
+
+            <h2>Analyze Suspicious Content</h2>
+
+            <form id="scanner-form">
+
+                <div class="scanner-types">
+
+                    {% for value, icon, label in [
+
+                        ('message', '▤', 'Message'),
+                        ('sms', '▯', 'SMS'),
+                        ('email', '✉', 'Email'),
+                        ('url', '↗', 'URL')
+
+                    ] %}
+
+                        <label class="scanner-type">
+
+                            <input type="radio"
+                                   name="input_type"
+                                   value="{{ value }}"
+                                   {% if loop.first %}
+                                       checked
+                                   {% endif %}>
+
+                            <span class="type-option">
+
+                                <span class="type-icon">
+                                    {{ icon }}
+                                </span>
+
+                                {{ label }}
+
+                            </span>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="scan-content">
+                        Suspicious Content
+                    </label>
+
+                    <textarea id="scan-content"
+                              maxlength="5000"
+                              placeholder="Paste a suspicious message here..."
+                              required></textarea>
+
+                    <div class="scanner-input-footer">
+
+                        <button type="button"
+                                id="sample-btn"
+                                class="text-button">
+                            Try Sample
+                        </button>
+
+                        <span id="char-count">
+                            0 / 5000
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="scanner-privacy">
+
+                    <strong>Privacy Notice</strong>
+
+                    <p>
+                        Do not submit passwords, OTPs,
+                        banking details or confidential information.
+                    </p>
+
+                </div>
+
+                <!-- AI Settings -->
+
+                <div class="ai-settings">
+
+                    <label class="scanner-checkbox">
+
+                        <input type="checkbox" id="use-ai">
+
+                        <span>Enable Groq AI Analysis</span>
+
+                    </label>
+
+                    <div id="ai-consent-panel" hidden>
+
+                        <p>
+                            Online analysis sends partially redacted
+                            content to Groq. Redaction may not remove
+                            all sensitive information.
+                        </p>
+
+                        <label class="scanner-checkbox">
+
+                            <input type="checkbox" id="ai-consent">
+
+                            I consent to online AI analysis.
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div id="scanner-error"
+                     class="auth-message error"
+                     role="alert"
+                     hidden></div>
+
+                <div class="scanner-actions">
+
+                    <button type="submit"
+                            id="scan-btn"
+                            class="btn-primary">
+
+                        Analyze Threat →
+
+                    </button>
+
+                    <button type="button"
+                            id="clear-btn"
+                            class="btn-outline">
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="scanner-loading"
+                 class="scanner-loading"
+                 hidden>
+
+                <div class="loading-ring"></div>
+
+                <p>Analyzing suspicious content...</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Detection Engines -->
+
+        <aside class="card engines-panel">
+
+            <h2>Detection Engines</h2>
+
+            {% for icon, name, description, status in [
+
+                ('⚡', 'Rule-Based Engine',
+                 'Suspicious pattern recognition', 'Enabled'),
+
+                ('◈', 'Machine Learning',
+                 'TF-IDF and Logistic Regression', 'Enabled'),
+
+                ('↗', 'URL Analyzer',
+                 'Suspicious link inspection', 'On demand'),
+
+                ('◎', 'Groq AI Engine',
+                 'Context-aware fraud analysis', 'Optional')
+
+            ] %}
+
+                <div class="engine-item">
+
+                    <div class="engine-icon">{{ icon }}</div>
+
+                    <div>
+
+                        <h3>{{ name }}</h3>
+
+                        <p>{{ description }}</p>
+
+                    </div>
+
+                    <span class="engine-status"
+                          {% if loop.last %}
+                              id="ai-engine-status"
+                          {% endif %}>
+
+                        {{ status }}
+
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+            <p class="panel-note">
+
+                Risk scores are advisory estimates,
+                not verified fraud probabilities.
+
+            </p>
+
+        </aside>
+
+    </div>
+
+
+    <!-- Scan Results -->
+
+    <section id="scan-results"
+             class="results-section"
+             aria-live="polite"
+             hidden>
+
+        <div class="results-heading">
+
+            <h2>Fraud Analysis Report</h2>
+
+            <span id="result-scan-id"></span>
+
+        </div>
+
+        <div class="card result-summary">
+
+            <div class="risk-gauge" id="risk-gauge">
+
+                <div class="gauge-inner">
+
+                    <strong id="result-score">0</strong>
+
+                    <small>OUT OF 100</small>
+
+                </div>
+
+            </div>
+
+            <div class="result-overview">
+
+                <h2 id="result-risk"></h2>
+
+                <h3 id="result-fraud-type"></h3>
+
+                <p id="result-method"></p>
+
+            </div>
+
+        </div>
+
+        <div class="card result-explanation">
+
+            <h2>Analysis Explanation</h2>
+
+            <p id="result-explanation"></p>
+
+        </div>
+
+        <div class="result-details-grid">
+
+            <div class="card warning-panel">
+
+                <h2>Warning Signs</h2>
+
+                <ul id="warning-list"
+                    class="result-list"></ul>
+
+            </div>
+
+            <div class="card recommendation-panel">
+
+                <h2>Recommended Actions</h2>
+
+                <ul id="recommendation-list"
+                    class="result-list"></ul>
+
+            </div>
+
+        </div>
+
+        <div class="card engine-results-panel">
+
+            <h2>Detection Engine Breakdown</h2>
+
+            <div id="engine-results"
+                 class="engine-results-grid"></div>
+
+            <p id="engine-unavailable"
+               class="panel-note"
+               hidden></p>
+
+        </div>
+
+        <div class="result-footer">
+
+            <a id="saved-report-link"
+               href="/history"
+               class="btn-primary">
+
+                View Saved Report
+
+            </a>
+
+            <a href="/history" class="btn-outline">
+                Scan History
+            </a>
+
+            <a href="/dashboard" class="btn-outline">
+                Dashboard
+            </a>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/scanner.js') }}">
+</script>
+
+{% endblock %}

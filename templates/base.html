@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}ScamShield AI{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+
+            <span class="logo-icon">⛨</span>
+
+            ScamShield <span>AI</span>
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            {% if current_user.is_authenticated %}
+
+                <a href="/dashboard">Dashboard</a>
+
+                <a href="/scanner">Scanner</a>
+
+                <a href="/history">History</a>
+
+                <a href="/analytics">Analytics</a>
+
+                <a href="/assistant">Assistant</a>
+
+                <button id="logout-btn"
+                        class="btn-outline"
+                        type="button">
+
+                    Logout
+
+                </button>
+
+            {% else %}
+
+                <a href="/login">Login</a>
+
+                <a href="/register" class="btn-primary">
+
+                    Get Started
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Page Content -->
+
+    <main>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>
+
+            ScamShield AI |
+            AI-Powered Digital Fraud Detection,
+            Analysis and Prevention Platform
+
+        </p>
+
+        <p>Stay Alert. Stay Secure.</p>
+
+    </footer>
+
+
+    <!-- Global JavaScript -->
+
+    <script src="{{ url_for('static', filename='js/main.js') }}">
+    </script>
+
+
+    <!-- Page-Specific JavaScript -->
+
+    {% block scripts %}
+
+    {% endblock %}
+
+</body>
+
+</html>

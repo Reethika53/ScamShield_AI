@@ -1,0 +1,201 @@
+
+{% extends "base.html" %}
+
+{% block title %}Fraud Report | ScamShield AI{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/history.css') }}">
+
+<section class="container history-section">
+
+    <div class="history-header">
+
+        <div>
+
+            <span class="dashboard-eyebrow">
+                SAVED FRAUD ASSESSMENT
+            </span>
+
+            <h1>Fraud Analysis <span>Report</span></h1>
+
+            <p>
+                Scan #{{ scan.id }} |
+                {{ scan.input_type | capitalize }}
+            </p>
+
+        </div>
+
+        <a href="/history" class="btn-outline">
+            ← Back to History
+        </a>
+
+    </div>
+
+    <div class="card saved-report-summary">
+
+        <div class="saved-score-circle
+                    score-{{ scan.risk_level | lower }}">
+
+            <strong>{{ scan.risk_score }}</strong>
+
+            <small>OUT OF 100</small>
+
+        </div>
+
+        <div class="saved-report-info">
+
+            <p>Detected Risk Level</p>
+
+            <span class="risk-badge
+                         risk-{{ scan.risk_level | lower }}">
+
+                {{ scan.risk_level }} Risk
+
+            </span>
+
+            <h2>{{ scan.fraud_type }}</h2>
+
+            <p>
+                {{ scan.analysis_method }}
+            </p>
+
+            {% if scan.created_at %}
+
+                <p>
+                    Analyzed on
+                    {{ scan.created_at.strftime(
+                        '%d %B %Y, %H:%M'
+                    ) }} UTC
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="card saved-report-card">
+
+        <h2>Analysis Explanation</h2>
+
+        <p>
+
+            {{ scan.explanation or
+               "No explanation available." }}
+
+        </p>
+
+    </div>
+
+    <div class="saved-report-grid">
+
+        <div class="card warning-panel">
+
+            <h2>⚠ Detected Warning Signs</h2>
+
+            <ul class="result-list">
+
+                {% for warning in scan.warning_signs or [] %}
+
+                    <li>{{ warning }}</li>
+
+                {% else %}
+
+                    <li>
+                        No specific warning signs were recorded.
+                        Remain cautious.
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="card recommendation-panel">
+
+            <h2>⛨ Recommended Actions</h2>
+
+            <ul class="result-list">
+
+                {% for recommendation in
+                    scan.recommendations or [] %}
+
+                    <li>{{ recommendation }}</li>
+
+                {% else %}
+
+                    <li>
+                        Verify suspicious content through
+                        official channels.
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="card saved-report-card">
+
+        <h2>Report Information</h2>
+
+        <div class="report-information">
+
+            <div>
+                <span>Scan ID</span>
+                <strong>#{{ scan.id }}</strong>
+            </div>
+
+            <div>
+                <span>Content Type</span>
+                <strong>
+                    {{ scan.input_type | capitalize }}
+                </strong>
+            </div>
+
+            <div>
+                <span>Detection Method</span>
+                <strong>{{ scan.analysis_method }}</strong>
+            </div>
+
+            <div>
+                <span>Original Content</span>
+                <strong>Not retained in this report</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="scanner-privacy">
+
+        <strong>Important Notice</strong>
+
+        <p>
+            This report provides an advisory fraud risk
+            assessment. A low risk score does not guarantee
+            that the submitted content is safe.
+        </p>
+
+    </div>
+
+    <div class="report-actions">
+
+        <a href="/scanner" class="btn-primary">
+            Analyze Another Message
+        </a>
+
+        <a href="/dashboard" class="btn-outline">
+            Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

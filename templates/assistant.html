@@ -1,0 +1,203 @@
+
+{% extends "base.html" %}
+
+{% block title %}Cybersecurity Assistant | ScamShield AI{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/assistant.css') }}">
+
+<section class="container assistant-section">
+
+    <div class="assistant-heading">
+
+        <h1>Cybersecurity <span>Assistant</span></h1>
+
+        <p>
+            Your intelligent companion for cybersecurity,
+            digital fraud prevention and online safety.
+        </p>
+
+    </div>
+
+    <div class="assistant-layout">
+
+        <div class="card assistant-chat">
+
+            <div class="assistant-chat-header">
+
+                <div class="bot-avatar">◎</div>
+
+                <div>
+
+                    <h2>ScamShield AI</h2>
+
+                    <p id="assistant-status">
+                        Groq AI selected
+                    </p>
+
+                </div>
+
+                <button id="clear-chat"
+                        type="button"
+                        class="btn-outline">
+
+                    New Chat
+
+                </button>
+
+            </div>
+
+            <div id="chat-messages"
+                 class="chat-messages"
+                 role="log"
+                 aria-live="polite">
+
+                <div class="chat-message bot-message">
+
+                    <div class="chat-avatar">◎</div>
+
+                    <div class="message-content">
+
+                        <strong>ScamShield AI</strong>
+
+                        <p>👋 Hello! I'm your cybersecurity assistant.
+
+I can help you understand cyber threats, recognize scams, secure your accounts and learn cybersecurity concepts.
+
+How can I help you today?</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <form id="assistant-form">
+
+                <div class="assistant-ai-settings">
+
+                    <label class="assistant-checkbox">
+
+                        <input type="checkbox"
+                               id="assistant-use-ai"
+                               checked>
+
+                        <span>Enable Groq AI (Recommended)</span>
+
+                    </label>
+
+                    <div id="assistant-consent-panel">
+
+                        <p>
+                            Online AI sends your questions and recent
+                            conversation to Groq after basic redaction.
+                            Do not submit confidential information.
+                        </p>
+
+                        <label class="assistant-checkbox">
+
+                            <input type="checkbox"
+                                   id="assistant-consent">
+
+                            I consent to online AI processing
+                            for this conversation.
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="assistant-input-area">
+
+                    <textarea
+                        id="assistant-question"
+                        placeholder="Ask about cybersecurity..."
+                        maxlength="1000"
+                        rows="2"
+                        aria-label="Your question"
+                        required></textarea>
+
+                    <button type="submit"
+                            id="send-btn"
+                            class="btn-primary">
+
+                        Send →
+
+                    </button>
+
+                </div>
+
+                <p class="assistant-disclaimer">
+
+                    AI responses may contain errors.
+                    Never share passwords, OTPs or personal secrets.
+
+                </p>
+
+            </form>
+
+        </div>
+
+        <aside class="card assistant-sidebar">
+
+            <h2>Explore Cybersecurity</h2>
+
+            <p>Choose a topic or ask your own question.</p>
+
+            {% for question in [
+
+                'What is phishing?',
+
+                'How can I create a secure password?',
+
+                'How can I protect myself from ransomware?',
+
+                'What is multi-factor authentication?',
+
+                'How can I secure my Wi-Fi network?',
+
+                'How can I identify a fake job offer?'
+
+            ] %}
+
+                <button type="button"
+                        class="suggestion-btn">
+
+                    {{ question }}
+
+                </button>
+
+            {% endfor %}
+
+            <div class="assistant-sidebar-note">
+
+                <h3>Received a suspicious message?</h3>
+
+                <p>
+                    Analyze it using our hybrid fraud
+                    detection engine.
+                </p>
+
+                <a href="/scanner" class="btn-primary">
+                    Open Fraud Scanner
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/assistant.js') }}">
+</script>
+
+{% endblock %}

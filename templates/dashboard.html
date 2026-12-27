@@ -1,0 +1,380 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | ScamShield AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section container">
+
+    <!-- Dashboard Header -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <span class="dashboard-eyebrow">
+                DIGITAL DEFENSE CENTER
+            </span>
+
+            <h1>
+                Welcome back,
+                <span>{{ current_user.name }}.</span>
+            </h1>
+
+            <p>
+                Monitor your digital fraud assessments
+                and stay informed about potential threats.
+            </p>
+
+        </div>
+
+        <a href="/scanner" class="btn-primary">
+            + New Scan
+        </a>
+
+    </div>
+
+
+    <!-- Statistics Cards -->
+
+    <div class="dashboard-stats">
+
+        <div class="dashboard-stat stat-blue">
+
+            <div class="dashboard-stat-icon">▥</div>
+
+            <p>Total Scans</p>
+
+            <h2>{{ total_scans }}</h2>
+
+            <small>All fraud assessments</small>
+
+        </div>
+
+        <div class="dashboard-stat stat-red">
+
+            <div class="dashboard-stat-icon">⚠</div>
+
+            <p>High & Critical Risk</p>
+
+            <h2>{{ high_risk }}</h2>
+
+            <small>Requires careful attention</small>
+
+        </div>
+
+        <div class="dashboard-stat stat-yellow">
+
+            <div class="dashboard-stat-icon">◎</div>
+
+            <p>Medium Risk</p>
+
+            <h2>{{ medium_risk }}</h2>
+
+            <small>Potential warning signs</small>
+
+        </div>
+
+        <div class="dashboard-stat stat-green">
+
+            <div class="dashboard-stat-icon">⛨</div>
+
+            <p>Low Risk</p>
+
+            <h2>{{ low_risk }}</h2>
+
+            <small>Fewer detected indicators</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- Quick Scan Banner -->
+
+    <div class="scan-banner">
+
+        <div class="banner-content">
+
+            <span class="dashboard-eyebrow">
+                INTELLIGENT THREAT ANALYSIS
+            </span>
+
+            <h2>Something looks suspicious?</h2>
+
+            <p>
+                Analyze suspicious messages, SMS,
+                emails and URLs before taking action.
+            </p>
+
+            <a href="/scanner" class="btn-primary">
+                Start Fraud Scan →
+            </a>
+
+        </div>
+
+        <div class="banner-shield" aria-hidden="true">
+
+            <svg viewBox="0 0 100 120">
+
+                <path
+                    d="M50 5 L93 23 V62
+                       Q90 95 50 115
+                       Q10 95 7 62 V23 Z"
+                    fill="#123d50"
+                    stroke="#2dd4bf"
+                    stroke-width="2"/>
+
+                <path
+                    d="M50 16 L82 30 V62
+                       Q80 88 50 103
+                       Q20 88 18 62 V30 Z"
+                    fill="#0b2535"
+                    stroke="#2dd4bf"
+                    stroke-width="1"/>
+
+                <path
+                    d="M30 57 L44 71 L72 42"
+                    fill="none"
+                    stroke="#5eead4"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+
+            </svg>
+
+        </div>
+
+    </div>
+
+
+    <!-- Dashboard Panels -->
+
+    <div class="dashboard-panels">
+
+        <!-- Risk Distribution -->
+
+        <div class="card risk-panel">
+
+            <div class="panel-heading">
+                <h2>Risk Distribution</h2>
+                <p>Overview of your scan results</p>
+            </div>
+
+            {% set high_pct =
+                (high_risk / total_scans * 100)
+                if total_scans else 0 %}
+
+            {% set medium_pct =
+                (medium_risk / total_scans * 100)
+                if total_scans else 0 %}
+
+            {% set low_pct =
+                (low_risk / total_scans * 100)
+                if total_scans else 0 %}
+
+            <div class="risk-item">
+
+                <div class="risk-label">
+                    <span>High & Critical Risk</span>
+                    <strong>{{ high_risk }}</strong>
+                </div>
+
+                <div class="risk-track">
+                    <div class="risk-fill fill-red"
+                         style="width: {{ high_pct }}%">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="risk-item">
+
+                <div class="risk-label">
+                    <span>Medium Risk</span>
+                    <strong>{{ medium_risk }}</strong>
+                </div>
+
+                <div class="risk-track">
+                    <div class="risk-fill fill-yellow"
+                         style="width: {{ medium_pct }}%">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="risk-item">
+
+                <div class="risk-label">
+                    <span>Low Risk</span>
+                    <strong>{{ low_risk }}</strong>
+                </div>
+
+                <div class="risk-track">
+                    <div class="risk-fill fill-green"
+                         style="width: {{ low_pct }}%">
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="panel-note">
+                Risk scores are advisory assessments,
+                not guarantees of safety or fraud.
+            </p>
+
+        </div>
+
+
+        <!-- Safety Recommendations -->
+
+        <div class="card safety-panel">
+
+            <div class="panel-heading">
+                <h2>Digital Safety Tips</h2>
+                <p>Protect yourself from common scams</p>
+            </div>
+
+            <div class="safety-tip">
+                <span>01</span>
+                <p>
+                    Never share your OTP, UPI PIN
+                    or banking passwords.
+                </p>
+            </div>
+
+            <div class="safety-tip">
+                <span>02</span>
+                <p>
+                    Verify suspicious messages through
+                    official communication channels.
+                </p>
+            </div>
+
+            <div class="safety-tip">
+                <span>03</span>
+                <p>
+                    Avoid clicking unknown links or
+                    downloading suspicious attachments.
+                </p>
+            </div>
+
+            <div class="safety-tip">
+                <span>04</span>
+                <p>
+                    Report suspected financial cyber fraud
+                    promptly through India's helpline 1930.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recent Scan History -->
+
+    <div class="card recent-panel">
+
+        <div class="recent-header">
+
+            <div class="panel-heading">
+                <h2>Recent Scan Activity</h2>
+                <p>Your latest five fraud assessments</p>
+            </div>
+
+            <a href="/history" class="btn-outline">
+                View All
+            </a>
+
+        </div>
+
+        {% if recent_scans %}
+
+            <div class="table-wrapper">
+
+                <table class="scan-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Scan ID</th>
+                            <th>Input Type</th>
+                            <th>Fraud Category</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                            <th>Date (UTC)</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for scan in recent_scans %}
+
+                        <tr>
+
+                            <td>#{{ scan.id }}</td>
+
+                            <td>
+                                {{ scan.input_type | capitalize }}
+                            </td>
+
+                            <td>{{ scan.fraud_type }}</td>
+
+                            <td>
+                                {{ scan.risk_score }}/100
+                            </td>
+
+                            <td>
+                                <span class="risk-badge
+                                    risk-{{ scan.risk_level | lower }}">
+
+                                    {{ scan.risk_level }}
+
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ scan.created_at.strftime(
+                                    '%d %b %Y'
+                                ) }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">◎</div>
+
+                <h3>No scans yet</h3>
+
+                <p>
+                    Your fraud assessment history
+                    will appear here.
+                </p>
+
+                <a href="/scanner" class="btn-primary">
+                    Start Your First Scan
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}
